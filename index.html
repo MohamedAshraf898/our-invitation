@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8f2e8" />
+  <title>Mohamed &amp; Aliaa — January 28, 2027</title>
+  <meta name="description" content="Mohamed & Aliaa — A story written in the stars. Join us on January 28, 2027 at Marseille Hall, Teachers Club." />
+  <meta property="og:title" content="Mohamed & Aliaa — January 28, 2027" />
+  <meta property="og:description" content="Some stories are written in the stars. Join us at Marseille Hall, Teachers Club." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="src/css/main.css" />
+  <link rel="stylesheet" href="src/css/animations.css" />
+  <link rel="stylesheet" href="src/css/responsive.css" />
+
+  <script type="importmap">
+    { "imports": { "three": "./src/vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <!-- Fixed WebGL stage: one scene drives the whole story -->
+  <div class="stage" aria-hidden="true">
+    <canvas id="webgl" class="stage__canvas"></canvas>
+    <div class="stage__fallback"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Custom cursor (pointer devices only) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+  <!-- ============ 01 · OPENING ============ -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-line">
+    <div class="intro__light" aria-hidden="true"></div>
+    <div class="intro__content">
+      <p class="intro__eyebrow" aria-hidden="true"><span>M</span><i></i><span>A</span></p>
+      <p class="intro__line" id="intro-line" data-split>Some stories are written in the stars…</p>
+      <button class="intro__enter magnetic" id="enter" type="button" data-cursor="Enter">
+        <span class="intro__enter-ring" aria-hidden="true"></span>
+        <span class="intro__enter-label">Enter our story</span>
+      </button>
+      <button class="intro__sound" id="intro-sound" type="button" aria-pressed="true">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="intro__sound-label">Sound on</span>
+      </button>
+    </div>
+    <div class="intro__loader" aria-hidden="true"><span class="intro__loader-bar"></span></div>
+  </div>
+
+  <!-- Persistent chrome -->
+  <header class="chrome">
+    <a class="chrome__mark" href="#top" aria-label="Back to the beginning">M<span>&amp;</span>A</a>
+    <div class="chrome__progress" aria-hidden="true"><span></span></div>
+    <button class="sound-toggle magnetic" id="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle sound">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="sound-toggle__label">Sound</span>
+    </button>
+  </header>
+
+  <main id="top" class="page">
+
+    <!-- ============ 02 · HERO ============ -->
+    <section class="hero" id="hero" data-scene="hero" aria-label="Mohamed and Aliaa">
+      <div class="hero__media" aria-hidden="true">
+        <img class="hero__img" src="https://images.unsplash.com/photo-1779308936221-89739e035a53?auto=format&fit=crop&w=2200&q=75" srcset="https://images.unsplash.com/photo-1779308936221-89739e035a53?auto=format&fit=crop&w=640&q=75 640w, https://images.unsplash.com/photo-1779308936221-89739e035a53?auto=format&fit=crop&w=1080&q=75 1080w, https://images.unsplash.com/photo-1779308936221-89739e035a53?auto=format&fit=crop&w=1600&q=75 1600w, https://images.unsplash.com/photo-1779308936221-89739e035a53?auto=format&fit=crop&w=2200&q=75 2200w" sizes="100vw" alt="" fetchpriority="high" decoding="async" />
+        <span class="hero__veil"></span>
+      </div>
+      <p class="hero__eyebrow reveal-line"><span>A story written in the stars</span></p>
+      <h1 class="hero__names">
+        <span class="hero__name hero__name--groom" data-split="chars">Mohamed</span>
+        <span class="hero__amp script" aria-hidden="true">&amp;</span>
+        <span class="hero__name hero__name--bride" data-split="chars">Aliaa</span>
+      </h1>
+      <div class="hero__meta">
+        <span class="hero__rule" aria-hidden="true"></span>
+        <p class="hero__date reveal-line"><span>Thursday · January 28, 2027</span></p>
+        <span class="hero__rule" aria-hidden="true"></span>
+      </div>
+      <p class="hero__tagline reveal-line"><span><em>Two souls. One beautiful beginning.</em></span></p>
+      <div class="badge badge--hero" aria-hidden="true"><svg class="badge__ring" viewBox="0 0 200 200"><defs><path id="badge-hero" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" /></defs><text><textPath href="#badge-hero" textLength="470">Save the date ✦ 28 · 01 · 2027 ✦ Mohamed &amp; Aliaa ✦</textPath></text></svg><span class="badge__center">&amp;</span></div>
+      <a class="scroll-cue" href="#story" aria-label="Scroll to our story">
+        <span class="scroll-cue__label">Scroll</span>
+        <span class="scroll-cue__line" aria-hidden="true"><i></i></span>
+      </a>
+    </section>
+
+    <!-- ============ 03 · STORY ============ -->
+    <section class="story" id="story" data-scene="story" aria-labelledby="story-title">
+      <div class="story__pin">
+        <header class="story__head">
+          <p class="kicker script-kicker">our story</p>
+          <h2 class="story__title" id="story-title" data-split="words">Every Love Story Has Its Own Universe</h2>
+        </header>
+
+        <div class="story__chapters">
+          <article class="chapter" data-chapter="1">
+            <div class="chapter__art"><img class="chapter__img" src="https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=1080&q=75" srcset="https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=640&q=75 640w, https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=1080&q=75 1080w, https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=1600&q=75 1600w" sizes="(max-width: 820px) 70vw, 36vw" alt="Two hands meeting, wedding rings catching the light" loading="lazy" decoding="async" /><span class="chapter__frame" aria-hidden="true"></span></div>
+            <div class="chapter__text">
+              <span class="chapter__num">01</span>
+              <h3 class="chapter__title"><span class="mask"><span>The Beginning</span></span></h3>
+              <p class="chapter__body"><span class="mask"><span>Somewhere between ordinary moments,</span></span><span class="mask"><span>something extraordinary began.</span></span></p>
+            </div>
+          </article>
+
+          <article class="chapter" data-chapter="2">
+            <div class="chapter__art"><img class="chapter__img" src="https://images.unsplash.com/photo-1529519195486-16945f0fb37f?auto=format&fit=crop&w=1080&q=75" srcset="https://images.unsplash.com/photo-1529519195486-16945f0fb37f?auto=format&fit=crop&w=640&q=75 640w, https://images.unsplash.com/photo-1529519195486-16945f0fb37f?auto=format&fit=crop&w=1080&q=75 1080w, https://images.unsplash.com/photo-1529519195486-16945f0fb37f?auto=format&fit=crop&w=1600&q=75 1600w" sizes="(max-width: 820px) 70vw, 36vw" alt="A couple holding hands beside a bouquet of white roses" loading="lazy" decoding="async" /><span class="chapter__frame" aria-hidden="true"></span></div>
+            <div class="chapter__text">
+              <span class="chapter__num">02</span>
+              <h3 class="chapter__title"><span class="mask"><span>The Connection</span></span></h3>
+              <p class="chapter__body"><span class="mask"><span>Two different journeys slowly</span></span><span class="mask"><span>became one beautiful story.</span></span></p>
+            </div>
+          </article>
+
+          <article class="chapter" data-chapter="3">
+            <div class="chapter__art"><img class="chapter__img" src="https://images.unsplash.com/photo-1558929992-f57215da003e?auto=format&fit=crop&w=1080&q=75" srcset="https://images.unsplash.com/photo-1558929992-f57215da003e?auto=format&fit=crop&w=640&q=75 640w, https://images.unsplash.com/photo-1558929992-f57215da003e?auto=format&fit=crop&w=1080&q=75 1080w, https://images.unsplash.com/photo-1558929992-f57215da003e?auto=format&fit=crop&w=1600&q=75 1600w" sizes="(max-width: 820px) 70vw, 36vw" alt="A ring being placed on a hand" loading="lazy" decoding="async" /><span class="chapter__frame" aria-hidden="true"></span></div>
+            <div class="chapter__text">
+              <span class="chapter__num">03</span>
+              <h3 class="chapter__title"><span class="mask"><span>Forever Starts Here</span></span></h3>
+              <p class="chapter__body"><span class="mask"><span>And now, a new chapter</span></span><span class="mask"><span>is about to begin.</span></span></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="story__rail" aria-hidden="true">
+          <span class="story__rail-fill"></span>
+          <span class="story__rail-dot" style="--i:0"></span>
+          <span class="story__rail-dot" style="--i:1"></span>
+          <span class="story__rail-dot" style="--i:2"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 04 · DATE ============ -->
+    <section class="date" id="date" data-scene="date" data-flourish aria-labelledby="date-title">
+      <p class="kicker date__kicker reveal-line"><span>Save our date</span></p>
+      <h2 class="date__composition" id="date-title" aria-label="January 28, 2027">
+        <span class="date__month" aria-hidden="true"><span class="mask"><span>January</span></span></span>
+        <span class="date__day" aria-hidden="true">
+          <span class="date__digit"><span>2</span></span><span class="date__digit"><span>8</span></span>
+        </span>
+        <span class="date__year" aria-hidden="true"><span class="mask"><span>2027</span></span></span>
+        <span class="date__weekday" aria-hidden="true"><span class="mask"><span>— Thursday —</span></span></span>
+      </h2>
+
+      <div class="countdown" id="countdown" role="timer" aria-live="off">
+        <div class="countdown__cell"><span class="countdown__dial"><svg class="countdown__ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="countdown__track" cx="50" cy="50" r="46" /><circle class="countdown__prog" data-ring="days" cx="50" cy="50" r="46" /></svg><span class="countdown__value" data-unit="days">000</span></span><span class="countdown__label">Days</span></div>
+        <span class="countdown__sep" aria-hidden="true">:</span>
+        <div class="countdown__cell"><span class="countdown__dial"><svg class="countdown__ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="countdown__track" cx="50" cy="50" r="46" /><circle class="countdown__prog" data-ring="hours" cx="50" cy="50" r="46" /></svg><span class="countdown__value" data-unit="hours">00</span></span><span class="countdown__label">Hours</span></div>
+        <span class="countdown__sep" aria-hidden="true">:</span>
+        <div class="countdown__cell"><span class="countdown__dial"><svg class="countdown__ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="countdown__track" cx="50" cy="50" r="46" /><circle class="countdown__prog" data-ring="minutes" cx="50" cy="50" r="46" /></svg><span class="countdown__value" data-unit="minutes">00</span></span><span class="countdown__label">Minutes</span></div>
+        <span class="countdown__sep" aria-hidden="true">:</span>
+        <div class="countdown__cell"><span class="countdown__dial"><svg class="countdown__ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="countdown__track" cx="50" cy="50" r="46" /><circle class="countdown__prog" data-ring="seconds" cx="50" cy="50" r="46" /></svg><span class="countdown__value" data-unit="seconds">00</span></span><span class="countdown__label">Seconds</span></div>
+      </div>
+      <p class="countdown__note">Counting down in Cairo time</p>
+      <div class="countdown__done" id="countdown-done" hidden>
+        <p class="countdown__done-title">Today, forever begins.</p>
+        <p class="countdown__done-sub">The day is here — thank you for celebrating with us.</p>
+      </div>
+    </section>
+
+    <div class="marquee marquee--left" aria-hidden="true"><div class="marquee__track"><div class="marquee__group"><span class="marquee__item">Mohamed <i>&amp;</i> Aliaa</span><span class="marquee__star">✦</span><span class="marquee__item">January 28, 2027</span><span class="marquee__star">✦</span><span class="marquee__item">Two souls</span><span class="marquee__star">✦</span><span class="marquee__item">One beautiful beginning</span><span class="marquee__star">✦</span></div></div></div>
+
+    <!-- ============ 05 · VENUE ============ -->
+    <section class="venue" id="venue" data-scene="venue" data-flourish aria-labelledby="venue-title">
+      <div class="venue__inner">
+        <div class="venue__arch" aria-hidden="true">
+          <div class="venue__arch-frame"><img class="venue__img" src="https://images.unsplash.com/photo-1780593116478-c46838f86523?auto=format&fit=crop&w=1600&q=75" srcset="https://images.unsplash.com/photo-1780593116478-c46838f86523?auto=format&fit=crop&w=640&q=75 640w, https://images.unsplash.com/photo-1780593116478-c46838f86523?auto=format&fit=crop&w=1080&q=75 1080w, https://images.unsplash.com/photo-1780593116478-c46838f86523?auto=format&fit=crop&w=1600&q=75 1600w" sizes="(max-width: 820px) 80vw, 45vw" alt="" loading="lazy" decoding="async" /><span class="venue__arch-light"></span></div>
+        </div>
+        <div class="venue__text">
+          <p class="kicker reveal-line"><span>Where our story continues</span></p>
+          <h2 class="venue__title" id="venue-title" data-split="chars">Marseille Hall</h2>
+          <p class="venue__place reveal-line"><span>Teachers Club <em>(Nady El Moalemeen)</em></span></p>
+          <div class="venue__details">
+            <div class="venue__detail">
+              <span class="venue__detail-label">Date</span>
+              <span class="venue__detail-value">Thursday, January 28, 2027</span>
+            </div>
+            <div class="venue__detail">
+              <span class="venue__detail-label">Location</span>
+              <span class="venue__detail-value">Marseille Hall at the Teachers Club, Alexandria, Egypt</span>
+            </div>
+          </div>
+          <p class="venue__desc">An evening beneath the lights of Marseille Hall — a place for every guest we love to gather, celebrate, and witness the first page of our forever.</p>
+          <a class="btn btn--gold magnetic" id="directions" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Marseille%20Hall%2C%20Teachers%20Club%2C%20Alexandria%2C%20Egypt">
+            <span class="btn__label">Get directions</span>
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 · THE NOTE ============ -->
+    <section class="note" id="note" data-scene="note" data-flourish aria-labelledby="note-title">
+      <div class="section-bg section-bg--soft" aria-hidden="true"><img class="section-bg__img" src="https://images.unsplash.com/photo-1570112008549-e4181988109f?auto=format&fit=crop&w=1600&q=75" srcset="https://images.unsplash.com/photo-1570112008549-e4181988109f?auto=format&fit=crop&w=640&q=75 640w, https://images.unsplash.com/photo-1570112008549-e4181988109f?auto=format&fit=crop&w=1080&q=75 1080w, https://images.unsplash.com/photo-1570112008549-e4181988109f?auto=format&fit=crop&w=1600&q=75 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" /></div>
+      <p class="kicker reveal-line script-kicker"><span>sealed with love</span></p>
+      <h2 class="note__title" id="note-title" data-split="words">A Little Note For You</h2>
+
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope">
+          <span class="envelope__back" aria-hidden="true"></span>
+          <span class="letter" id="letter" role="document">
+            <span class="letter__inner">
+              <span class="letter__mark" aria-hidden="true">M &amp; A</span>
+              <span class="letter__greet">Dearest guest,</span>
+              <span class="letter__text">We would be honored to have you with us as we begin our forever.</span>
+              <span class="letter__sign">— Mohamed &amp; Aliaa</span>
+            </span>
+          </span>
+          <span class="envelope__front" aria-hidden="true"></span>
+          <span class="envelope__flap" aria-hidden="true"><span class="envelope__flap-inner"></span></span>
+          <span class="envelope__seal" aria-hidden="true"><span>M<i>&amp;</i>A</span></span>
+          <span class="envelope__sparks" aria-hidden="true"></span>
+        </div>
+        <p class="envelope__hint"><span class="envelope__hint-line" aria-hidden="true"></span>Keep scrolling to open</p>
+      </div>
+    </section>
+
+    <div class="marquee marquee--right" aria-hidden="true"><div class="marquee__track"><div class="marquee__group"><span class="marquee__item">Written in the stars</span><span class="marquee__star">✦</span><span class="marquee__item">Marseille Hall</span><span class="marquee__star">✦</span><span class="marquee__item">Forever starts here</span><span class="marquee__star">✦</span><span class="marquee__item">Mohamed <i>&amp;</i> Aliaa</span><span class="marquee__star">✦</span></div></div></div>
+
+    <!-- ============ 07 · CELEBRATE ============ -->
+    <section class="rsvp" id="rsvp" data-scene="rsvp" data-flourish aria-labelledby="rsvp-title">
+      <div class="rsvp__photo-wrap">
+      <div class="badge badge--rsvp" aria-hidden="true"><svg class="badge__ring" viewBox="0 0 200 200"><defs><path id="badge-rsvp" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" /></defs><text><textPath href="#badge-rsvp" textLength="470">You are invited ✦ Marseille Hall ✦ Teachers Club ✦</textPath></text></svg><span class="badge__center">28</span></div>
+      <div class="rsvp__photo"><img class="rsvp__img" src="https://images.unsplash.com/photo-1684244276932-6ae853774c4d?auto=format&fit=crop&w=1080&q=75" srcset="https://images.unsplash.com/photo-1684244276932-6ae853774c4d?auto=format&fit=crop&w=640&q=75 640w, https://images.unsplash.com/photo-1684244276932-6ae853774c4d?auto=format&fit=crop&w=1080&q=75 1080w, https://images.unsplash.com/photo-1684244276932-6ae853774c4d?auto=format&fit=crop&w=1600&q=75 1600w" sizes="(max-width: 820px) 60vw, 320px" alt="Hands joined over a bouquet of white flowers" loading="lazy" decoding="async" /></div>
+      </div>
+      <div class="rsvp__head">
+        <p class="kicker reveal-line"><span>Join us</span></p>
+        <h2 class="rsvp__title" id="rsvp-title" data-split="words">Will You Celebrate With Us?</h2>
+      </div>
+      <p class="rsvp__text">Thursday, January 28, 2027 · Marseille Hall, Teachers Club</p>
+      <div class="rsvp__actions">
+        <button class="btn btn--gold magnetic" type="button" id="add-calendar">
+          <span class="btn__label">Add to calendar</span>
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M9 4v5M15 4v5" /></svg>
+        </button>
+        <a class="btn btn--ghost magnetic" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Marseille%20Hall%2C%20Teachers%20Club%2C%20Alexandria%2C%20Egypt">
+          <span class="btn__label">Get directions</span>
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10" /></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 08 · FINALE ============ -->
+    <section class="finale" id="finale" data-scene="finale" data-flourish aria-labelledby="finale-title">
+      <div class="section-bg section-bg--finale" aria-hidden="true"><img class="section-bg__img" src="https://images.unsplash.com/photo-1592125661285-79820f2fdf7a?auto=format&fit=crop&w=1600&q=75" srcset="https://images.unsplash.com/photo-1592125661285-79820f2fdf7a?auto=format&fit=crop&w=640&q=75 640w, https://images.unsplash.com/photo-1592125661285-79820f2fdf7a?auto=format&fit=crop&w=1080&q=75 1080w, https://images.unsplash.com/photo-1592125661285-79820f2fdf7a?auto=format&fit=crop&w=1600&q=75 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" /></div>
+      <p class="finale__line" id="finale-title" data-split="chars">The best is yet to come</p>
+      <p class="finale__names"><span class="mask"><span>Mohamed <em class="script">&amp;</em> Aliaa</span></span></p>
+      <p class="finale__date"><span class="mask"><span>January 28, 2027</span></span></p>
+      <p class="finale__thanks"><em>Thank you for being part of our story.</em></p>
+      <span class="finale__glow" aria-hidden="true"></span>
+    </section>
+  </main>
+
+  <noscript><style>.intro{display:none}html.is-loading .page{opacity:1}</style></noscript>
+
+  <script src="src/vendor/gsap.min.js" defer></script>
+  <script src="src/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="src/vendor/lenis.min.js" defer></script>
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>
